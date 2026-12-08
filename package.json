@@ -5,10 +5,12 @@
   "description": "n8n, Make and Zapier connectors for luv-social",
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run shared && pnpm -r test"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
