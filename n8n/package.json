@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-luv-social",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "n8n community node for luv-social: channels, posts, media by URL, and a post-event trigger on REST hooks.",
   "keywords": [
     "n8n-community-node-package",
@@ -11,7 +11,7 @@
   "license": "MIT",
   "author": {
     "name": "xtayzy",
-    "email": "xtayzy@users.noreply.github.com"
+    "email": "nursultantayteldiev@gmail.com"
   },
   "repository": {
     "type": "git",
