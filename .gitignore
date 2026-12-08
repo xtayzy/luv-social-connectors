@@ -2,3 +2,4 @@ node_modules
 dist
 *.tmp
 .env*
+n8n/src/shared/

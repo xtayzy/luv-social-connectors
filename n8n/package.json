@@ -1,0 +1,55 @@
+{
+  "name": "n8n-nodes-luv-social",
+  "version": "0.1.0",
+  "description": "n8n community node for luv-social: channels, posts, media by URL, and a post-event trigger on REST hooks.",
+  "keywords": [
+    "n8n-community-node-package",
+    "luv-social",
+    "social media",
+    "scheduler"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "xtayzy",
+    "email": "xtayzy@users.noreply.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xtayzy/luv-social-connectors.git",
+    "directory": "n8n"
+  },
+  "main": "index.js",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "sync-shared": "node scripts/sync-shared.mjs",
+    "build": "pnpm sync-shared && rm -rf dist && tsc -p tsconfig.build.json && node scripts/copy-assets.mjs",
+    "typecheck": "pnpm sync-shared && tsc -p tsconfig.json --noEmit",
+    "test": "pnpm sync-shared && vitest run"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/LuvSocialApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/LuvSocial/LuvSocial.node.js",
+      "dist/nodes/LuvSocialTrigger/LuvSocialTrigger.node.js"
+    ]
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "n8n-workflow": "2.50.7",
+    "typescript": "~5.9.0",
+    "vitest": "^4.0.0"
+  },
+  "homepage": "https://github.com/xtayzy/luv-social-connectors/tree/main/n8n#readme"
+}

@@ -1,3 +1,4 @@
 # Same supply-chain rule as luv-social: a release must be a day old before it is installed.
 minimumReleaseAge: 1440
-packages: []
+packages:
+  - n8n

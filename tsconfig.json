@@ -13,6 +13,6 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["shared", "**/*.ts"],
+  "include": ["shared"],
   "exclude": ["node_modules"]
 }
