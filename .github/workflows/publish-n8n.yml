@@ -1,6 +1,8 @@
-# Publishes n8n-nodes-luv-social to npm WITH provenance (n8n requires it for verification;
-# a package published from a laptop is not accepted). Trigger: push a tag n8n-v<version>
-# that matches n8n/package.json, e.g. `git tag n8n-v0.1.0 && git push origin n8n-v0.1.0`.
+# STAGES n8n-nodes-luv-social on npm WITH provenance (n8n requires provenance for verification;
+# a package published from a laptop is not accepted). The token can only stage: the version
+# becomes public after a human approves it with 2FA (npmjs.com -> Staged Packages, or
+# `npm stage approve <id>`). Trigger: push a tag n8n-v<version> that matches n8n/package.json,
+# e.g. `git tag n8n-v0.1.0 && git push origin n8n-v0.1.0`.
 name: publish-n8n
 on:
   push:
@@ -21,6 +23,8 @@ jobs:
           node-version: 22
           cache: pnpm
           registry-url: https://registry.npmjs.org
+      - name: npm with `stage` (11.15+)
+        run: npm install -g npm@11
       - run: pnpm install --frozen-lockfile
       - name: Tag must match the package version
         run: |
@@ -29,8 +33,8 @@ jobs:
       - run: pnpm test
       - run: pnpm -F n8n-nodes-luv-social build
       - run: npx -y @n8n/scan-community-package@1.6.0 ./n8n
-      - name: Publish
+      - name: Stage for publishing
         working-directory: n8n
-        run: npm publish --provenance --access public
+        run: npm stage publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
